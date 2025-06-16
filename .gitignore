@@ -1,0 +1,52 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.o
+
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# macOS folder attributes
+Icon?
+._*
+
+# Go build cache and binaries
+/bin/
+/build/
+/dist/
+*.log
+
+# Dependency directories (if vendoring)
+vendor/
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Editor/IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.bak
+
+# dotenv files (if sensitive)
+.env
+
+# Coverage/test output
+coverage.*
+*.coverprofile
+
+# Linting reports
+golangci-lint-report.*
+
+# Temporary files
+*.tmp
+*.temp
