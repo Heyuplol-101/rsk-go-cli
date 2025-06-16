@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"bufio"
+	"encoding/hex"
 	"fmt"
 	"log"
 	"os"
@@ -53,7 +54,7 @@ var walletCreateCmd = &cobra.Command{
 				log.Fatal("Failed to decrypt keystore file: ", err)
 			}
 
-			fmt.Println("Private Key (hex): ", key.PrivateKey.D.Bytes())
+			fmt.Println("Private Key in hex: ", "0x"+hex.EncodeToString(key.PrivateKey.D.Bytes()))
 		}
 
 	},
