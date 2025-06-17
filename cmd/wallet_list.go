@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 
 	"github.com/ethereum/go-ethereum/accounts/keystore"
+	"github.com/rsksmart/rsk-go-cli/pkg/walletmeta"
 	"github.com/spf13/cobra"
 )
 
@@ -30,9 +31,16 @@ var walletListCmd = &cobra.Command{
 			return
 		}
 
+		names, _ := walletmeta.GetAllNames()
+
 		fmt.Printf("Found %d wallet(s):\n", len(accounts))
 		for i, account := range accounts {
-			fmt.Printf("%d. %s\n", i+1, account.Address.Hex())
+			name := names[account.Address.Hex()]
+			if name != "" {
+				fmt.Printf("%d. %s (%s)\n", i+1, account.Address.Hex(), name)
+			} else {
+				fmt.Printf("%d. %s\n", i+1, account.Address.Hex())
+			}
 		}
 	},
 }

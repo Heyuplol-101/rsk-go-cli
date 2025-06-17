@@ -8,6 +8,8 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/rsksmart/rsk-go-cli/pkg/walletmeta"
+
 	"github.com/ethereum/go-ethereum/accounts/keystore"
 	"github.com/spf13/cobra"
 )
@@ -42,6 +44,23 @@ var walletCreateCmd = &cobra.Command{
 
 		fmt.Println("New wallet created: ", account.Address.Hex())
 		fmt.Println("Keystore file: ", account.URL.Path)
+
+		fmt.Print("Enter a name for this wallet (optional): ")
+		name, err := reader.ReadString('\n')
+		if err != nil {
+			log.Fatal(err)
+		}
+		name = name[:len(name)-1] // Remove newline character
+		if name != "" {
+			err := walletmeta.SetName(account.Address.Hex(), name)
+			if err != nil {
+				log.Fatal("Failed to set wallet name: ", err)
+			}
+			fmt.Println("Wallet name set to: ", name)
+		} else {
+			fmt.Println("No name provided for the wallet.")
+		}
+		fmt.Println("Wallet created successfully!")
 
 		if showPrivateKey {
 			keyJSON, err := os.ReadFile(account.URL.Path)

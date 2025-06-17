@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/rsksmart/rsk-go-cli/pkg/walletmeta"
+
 	"github.com/ethereum/go-ethereum/accounts/keystore"
 	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/spf13/cobra"
@@ -51,6 +53,23 @@ var walletImportCmd = &cobra.Command{
 		if err != nil {
 			log.Fatal("Failed to import private key: ", err)
 		}
+
+		fmt.Print("Enter a name for this wallet (optional): ")
+		name, err := reader.ReadString('\n')
+		if err != nil {
+			log.Fatal(err)
+		}
+		name = name[:len(name)-1] // Remove newline character
+		if name != "" {
+			err := walletmeta.SetName(account.Address.Hex(), name)
+			if err != nil {
+				log.Fatal("Failed to set wallet name: ", err)
+			}
+			fmt.Println("Wallet name set to: ", name)
+		} else {
+			fmt.Println("No name provided for the wallet.")
+		}
+		fmt.Println("Wallet created successfully!")
 
 		fmt.Println("Wallet imported successfully: ", account.Address.Hex())
 	},
