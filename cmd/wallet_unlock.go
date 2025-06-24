@@ -26,7 +26,7 @@ var walletUnlockCmd = &cobra.Command{
 
 		address := utils.ResolveAddressOrName(unlockAddr, unlockName)
 
-		keysotrePath, err := keystoreutil.FindKeystoreFile(constants.KeystoreDir, address)
+		keystorePath, err := keystoreutil.FindKeystoreFile(constants.KeystoreDir, address)
 
 		if err != nil {
 			log.Fatalf("No keystore file found for address %s: ", address)
@@ -34,7 +34,7 @@ var walletUnlockCmd = &cobra.Command{
 
 		password, _ := utils.ReadPassword("Enter the password to unlock the wallet: ")
 
-		key, err := keystoreutil.DecryptKeyFromFile(keysotrePath, password)
+		key, err := keystoreutil.DecryptKeyFromFile(keystorePath, password)
 		if err != nil {
 			log.Fatal("Failed to decrypt wallet: ", err)
 		}
