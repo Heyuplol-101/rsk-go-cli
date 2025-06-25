@@ -4,22 +4,20 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"math"
 	"math/big"
 	"os"
-	"path/filepath"
-	"strings"
-	"syscall"
 
-	"github.com/ethereum/go-ethereum/accounts/keystore"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/ethclient"
+	"github.com/rsksmart/rsk-go-cli/pkg/constants"
+	"github.com/rsksmart/rsk-go-cli/pkg/keystoreutil"
+	"github.com/rsksmart/rsk-go-cli/pkg/utils"
 	"github.com/spf13/cobra"
-	"golang.org/x/term"
 )
 
 var fromAddr string
+var fromName string
 var toAddr string
 var transferAmount float64
 var gasLimit uint64
@@ -30,57 +28,29 @@ var walletTransferCmd = &cobra.Command{
 	Short: "Transfer RBTC from one wallet to another",
 	Run: func(cmd *cobra.Command, args []string) {
 
-		if !common.IsHexAddress(fromAddr) {
-			log.Fatal("Invalid from address format. Address must start with '0x' and be 42 characters long.")
+		if fromAddr == "" && fromName == "" {
+			log.Fatal("You must provide either --from-address or --from-name flag to transfer funds.")
 		}
 
-		if !common.IsHexAddress(toAddr) {
-			log.Fatal("Invalid to address format. Address must start with '0x' and be 42 characters long.")
-		}
+		address := utils.ResolveAddressOrName(fromAddr, fromName)
 
-		fmt.Print("Enter your wallet password: ")
-		bytePassword, err := term.ReadPassword(int(syscall.Stdin))
-		fmt.Println()
+		keystorePath, err := keystoreutil.FindKeystoreFile(constants.KeystoreDir, address)
+
 		if err != nil {
-			log.Fatal("Failed to read password: ", err)
+			log.Fatalf("No keystore file found for address %s: %v", address, err)
 		}
 
-		password := strings.TrimSpace(string(bytePassword))
+		password, _ := utils.ReadPassword(("Enter the password to unlock the wallet: "))
 
-		keystoreDir := filepath.Join(os.Getenv("HOME"), ".rsk-go-cli", "wallets")
-		files, _ := os.ReadDir(keystoreDir)
+		key, err := keystoreutil.DecryptKeyFromFile(keystorePath, password)
 		if err != nil {
-			log.Fatalf("Failed to read keystore directory: %v", err)
+			log.Fatalf("Failed to decrypt wallet: %v", err)
 		}
 
-		keysotrePath := ""
+		fmt.Printf("Transferring %.18f RBTC from %s to %s with gas limit %d and gas price %g Gwei\n",
+			transferAmount, key.Address.Hex(), toAddr, gasLimit, gasPriceGwei)
 
-		for _, file := range files {
-			if strings.HasPrefix(file.Name(), "UTC--") {
-				data, _ := os.ReadFile(filepath.Join(keystoreDir, file.Name()))
-				if strings.Contains(strings.ToLower(string(data)), strings.ToLower(fromAddr[2:])) {
-					keysotrePath = filepath.Join(keystoreDir, file.Name())
-					break
-				}
-			}
-		}
-
-		if keysotrePath == "" {
-			log.Fatalf("No wallet found with address: %s", fromAddr)
-		}
-
-		keyJson, err := os.ReadFile(keysotrePath)
-		if err != nil {
-			log.Fatalf("Failed to read keystore file: %v", err)
-		}
-
-		key, err := keystore.DecryptKey(keyJson, password)
-		if err != nil {
-			log.Fatalf("Failed to decrypt key: %v", err)
-		}
-
-		fmt.Printf("Transferring %g RBTC from %s to %s with gas limit %d and gas price %g Gwei\n",
-			transferAmount, fromAddr, toAddr, gasLimit, gasPriceGwei)
+		// fmt.Printf("Balance for address %s: %s RBTC\n", address, balanceInRBTC.Text('f', 18))
 
 		rpcURL := os.Getenv("RPC_URL")
 		if rpcURL == "" {
@@ -93,10 +63,10 @@ var walletTransferCmd = &cobra.Command{
 		}
 		defer client.Close()
 
-		amountWei := big.NewInt(int64(transferAmount * math.Pow10(18))) // Convert RBTC to wei
+		amountWei := utils.RBTCToWei(transferAmount)
 
 		ctx := context.Background()
-		nonce, err := client.PendingNonceAt(ctx, common.HexToAddress(fromAddr))
+		nonce, err := client.PendingNonceAt(ctx, key.Address)
 		if err != nil {
 			log.Fatalf("Failed to get nonce: %v", err)
 		}
@@ -143,11 +113,11 @@ var walletTransferCmd = &cobra.Command{
 
 func init() {
 	walletTransferCmd.Flags().StringVarP(&fromAddr, "from-address", "f", "", "Wallet address to transfer from")
+	walletTransferCmd.Flags().StringVarP(&fromName, "from-name", "n", "", "Wallet address name to transfer from")
 	walletTransferCmd.Flags().StringVarP(&toAddr, "to-address", "t", "", "Wallet address to transfer to")
 	walletTransferCmd.Flags().Float64Var(&transferAmount, "amount", 0, "Amount to send in RBTC (required)")
 	walletTransferCmd.Flags().Uint64VarP(&gasLimit, "gas-limit", "g", 21000, "Optional gas limit (default 21000")
 	walletTransferCmd.Flags().Float64Var(&gasPriceGwei, "gas-price", 0, "Gas price in Gwei (optional)")
-	walletTransferCmd.MarkFlagRequired("from-address")
 	walletTransferCmd.MarkFlagRequired("to-address")
 	walletTransferCmd.MarkFlagRequired("amount")
 
