@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"path/filepath"
 	"strings"
 
+	"github.com/rsksmart/rsk-go-cli/pkg/constants"
 	"github.com/rsksmart/rsk-go-cli/pkg/walletmeta"
 
 	"github.com/ethereum/go-ethereum/accounts/keystore"
@@ -45,7 +45,7 @@ var walletImportCmd = &cobra.Command{
 		}
 		password = password[:len(password)-1]
 
-		walletDir := filepath.Join(os.Getenv("HOME"), ".rsk-go-cli", "wallets")
+		walletDir := constants.KeystoreDir
 
 		ks := keystore.NewKeyStore(walletDir, keystore.StandardScryptN, keystore.StandardScryptP)
 

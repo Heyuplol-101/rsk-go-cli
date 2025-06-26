@@ -5,9 +5,11 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+
+	"github.com/rsksmart/rsk-go-cli/pkg/constants"
 )
 
-var indexPath = filepath.Join(os.Getenv("HOME"), ".rsk-go-cli", "wallets", "index.json")
+var indexPath = filepath.Join(constants.KeystoreDir, "index.json")
 
 func loadIndex() (map[string]string, error) {
 	index := map[string]string{}

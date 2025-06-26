@@ -3,9 +3,9 @@ package cmd
 import (
 	"fmt"
 	"os"
-	"path/filepath"
 
 	"github.com/ethereum/go-ethereum/accounts/keystore"
+	"github.com/rsksmart/rsk-go-cli/pkg/constants"
 	"github.com/rsksmart/rsk-go-cli/pkg/walletmeta"
 	"github.com/spf13/cobra"
 )
@@ -16,7 +16,7 @@ var walletListCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println("Listing wallets...")
 
-		walletDir := filepath.Join(os.Getenv("HOME"), ".rsk-go-cli", "wallets")
+		walletDir := constants.KeystoreDir
 
 		if _, err := os.Stat(walletDir); os.IsNotExist(err) {
 			fmt.Println("No wallets found")
