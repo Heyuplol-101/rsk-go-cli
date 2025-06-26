@@ -6,6 +6,7 @@ package cmd
 import (
 	"os"
 
+	"github.com/rsksmart/rsk-go-cli/internal/version"
 	"github.com/spf13/cobra"
 )
 
@@ -19,6 +20,7 @@ and perform various blockchain operations on the RSK network.
 	CompletionOptions: cobra.CompletionOptions{
 		DisableDefaultCmd: true,
 	},
+	Version: version.Version,
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
