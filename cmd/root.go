@@ -9,19 +9,16 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:   "rsk-go-cli",
 	Short: "A command-line interface (CLI) tool for interacting with the Rootstock (RSK) blockchain.",
-	Long: `A longer description that spans multiple lines and likely contains
-examples and usage of using your application. For example:
-
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
-	// Uncomment the following line if your bare application
-	// has an action associated with it:
-	// Run: func(cmd *cobra.Command, args []string) { },
+	Long: `A command-line interface (CLI) tool for interacting with the Rootstock (RSK) blockchain.
+This tool allows users to manage wallets, send transactions, interact with smart contracts, 
+and perform various blockchain operations on the RSK network.
+`,
+	CompletionOptions: cobra.CompletionOptions{
+		DisableDefaultCmd: true,
+	},
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
