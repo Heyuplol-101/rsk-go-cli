@@ -16,17 +16,21 @@ var walletBalanceCmd = &cobra.Command{
 	Use:   "balance",
 	Short: "Check the RBTC balance of a wallet",
 	Run: func(cmd *cobra.Command, args []string) {
-		if balanceAddr == "" && balanceName == "" {
-			log.Fatal("You must provide either --address or --name flag to check wallet balance.")
-		}
 
-		address := utils.ResolveAddressOrName(balanceAddr, balanceName)
+		address, err := utils.ResolveInputAddress(balanceAddr, balanceName)
+		if err != nil {
+			log.Fatal("Failed to resolve address: ", err)
+		}
 
 		fmt.Printf("Checking balance for address: %s\n", address)
 
 		balance, err := rsk.GetBalance(address)
 		if err != nil {
 			log.Fatalf("Failed to get balance for address %s: %v", address, err)
+		}
+
+		if balance == nil {
+			log.Fatal("Received nil balance from network. Please try again.")
 		}
 
 		balanceInRBTC := utils.WeiToRBTC(balance)
@@ -36,7 +40,8 @@ var walletBalanceCmd = &cobra.Command{
 }
 
 func init() {
-	walletBalanceCmd.Flags().StringVarP(&balanceAddr, "address", "a", "", "Wallet address to check balance")
-	walletBalanceCmd.Flags().StringVarP(&balanceName, "name", "n", "", "Wallet name to check balance")
-	rootCmd.AddCommand(walletBalanceCmd)
+	walletBalanceCmd.Flags().StringVarP(&balanceAddr, "address", "a", "", "Wallet address to check balance (required if --name not provided)")
+	walletBalanceCmd.Flags().StringVarP(&balanceName, "name", "n", "", "Wallet name to check balance (required if --address not provided)")
+
+	walletCmd.AddCommand(walletBalanceCmd)
 }
