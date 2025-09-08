@@ -2,7 +2,7 @@
 
 # Rootstock Go CLI
 
-A command-line interface (CLI) tool written in Go for interacting with the Rootstock (Rootstock) blockchain.  
+A command-line interface (CLI) tool written in Go for interacting with the Rootstock blockchain.  
 This tool provides comprehensive functionality to connect to an Ethereum-compatible RPC endpoint and manage wallets, query balances, send transactions, and interact with the Rootstock network.
 
 ## Features
@@ -262,3 +262,4 @@ The software provided in this GitHub repository is offered "as is," without warr
 - **No Endorsement:** Mention of any specific product, service, or organization does not constitute or imply endorsement by the author(s) of this software.
 - **Modification and Distribution:** This software may be modified and distributed under the terms of the license provided with the software. By modifying or distributing this software, you agree to be bound by the terms of the license.
 - **Assumption of Risk:** By using this software, the user acknowledges and agrees that they have read, understood, and accepted the terms of this disclaimer and assumes all risks associated with the use of this software.
+
