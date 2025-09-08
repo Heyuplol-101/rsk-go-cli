@@ -237,12 +237,6 @@ The CLI provides intelligent gas handling for transactions:
 - Review command-specific help: `./rsk-go-cli wallet --help`
 - Ensure your `.env` file is properly configured
 
-## Support
-
-For support and questions:
-- Check the [Rootstock documentation](https://dev.rootstock.io/)
-- Open an issue on this repository
-
 ## Contributing
 
 We welcome contributions from the community. Please fork the repository and submit pull requests with your changes. Ensure your code adheres to the project's main objective.
