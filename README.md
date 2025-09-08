@@ -1,4 +1,7 @@
-<img src="https://dev.rootstock.io/img/2_rootstock_logo_og.png" alt="RSK Logo" style="width:100%; height: auto;" />
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/rsksmart/rsk-go-cli/badge)](https://scorecard.dev/viewer/?uri=github.com/rsksmart/rsk-go-cli)
+[![CodeQL](https://github.com/rsksmart/rsk-go-cli/workflows/CodeQL/badge.svg)](https://github.com/rsksmart/rsk-go-cli/actions?query=workflow%3ACodeQL)
+
+<img src="rootstock-logo.png" alt="RSK Logo" style="width:100%; height: auto;" />
 
 # Rootstock Go CLI
 
