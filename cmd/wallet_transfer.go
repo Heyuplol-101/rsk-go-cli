@@ -166,7 +166,9 @@ func init() {
 	walletTransferCmd.Flags().Uint64VarP(&gasLimit, "gas-limit", "g", 21000, "Optional gas limit (default 21000)")
 	walletTransferCmd.Flags().Float64Var(&gasPriceGwei, "gas-price", 0, "Gas price in Gwei (optional)")
 
-	walletTransferCmd.MarkFlagRequired("amount")
+	if err := walletTransferCmd.MarkFlagRequired("amount"); err != nil {
+		log.Fatalf("Failed to mark amount flag as required: %v", err)
+	}
 
 	rootCmd.AddCommand(walletTransferCmd)
 }
