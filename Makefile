@@ -2,7 +2,7 @@ lint:
 	golangci-lint run
 
 build:
-	go build -o rsk-go-cli bin/main.go
+	go build -o bin/rsk-go-cli main.go
 
 run:
 	go run main.go
